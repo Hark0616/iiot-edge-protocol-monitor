@@ -20,11 +20,7 @@ services:
       BUFFER_DB_PATH: /data/store_and_forward.db
     volumes:
       - edge_data:/data
-    command:
-      - "sh"
-      - "-c"
-      - "python -m iiot_monitor.cli generate-sample --out /data/sample_modbus.pcap && python -m iiot_monitor.cli analyze --pcap /data/sample_modbus.pcap --format markdown"
-    entrypoint: []
+    command: ["generate-sample", "--out", "/data/sample_modbus.pcap"]
 
 volumes:
   edge_data:
