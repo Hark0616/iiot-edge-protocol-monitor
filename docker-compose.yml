@@ -1,0 +1,30 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: iiot-mosquitto
+    command: ["mosquitto", "-c", "/mosquitto-no-auth.conf"]
+    ports:
+      - "1883:1883"
+    restart: unless-stopped
+
+  edge-diagnostics:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: iiot-edge-protocol-monitor
+    depends_on:
+      - mosquitto
+    environment:
+      MQTT_BROKER_HOST: mosquitto
+      MQTT_BROKER_PORT: "1883"
+      BUFFER_DB_PATH: /data/store_and_forward.db
+    volumes:
+      - edge_data:/data
+    command:
+      - "sh"
+      - "-c"
+      - "python -m iiot_monitor.cli generate-sample --out /data/sample_modbus.pcap && python -m iiot_monitor.cli analyze --pcap /data/sample_modbus.pcap --format markdown"
+    entrypoint: []
+
+volumes:
+  edge_data:

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iiot-edge-protocol-monitor"
+version = "0.1.0"
+description = "Multi-PLC Modbus-to-MQTT edge gateway with SQLite store-and-forward buffering and pure-Python Modbus TCP PCAP diagnostics."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Huber Ivan Fuentes" },
+]
+dependencies = []
+
+[project.optional-dependencies]
+mqtt = ["paho-mqtt>=2.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+iiot-monitor = "iiot_monitor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
